@@ -1,0 +1,20 @@
+function myMethod(str) {
+  let result = '';
+  let count = 1;
+  for (let i = 1; i <= str.length; i++) {
+    if (str[i] === str[i - 1]) {
+      count++;
+    } else {
+      result += str[i - 1] + count;
+      count = 1;
+    }
+  }
+  return result;
+}
+
+function ejecutarCompresion() {
+  const str = document.getElementById("input2").value;
+  const result = myMethod(str);
+  document.getElementById("output2").textContent = `Resultado: ${result}`;
+}
+
